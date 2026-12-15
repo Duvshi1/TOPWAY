@@ -99,6 +99,30 @@
       "size": 65986077,
       "sha256": "87c274574c7428bd7e6c8b9fe5d47645f9b877a00621570146e0f692b1ec20e1",
       "category": "ניווט"
+    },
+    {
+      "name": "Google Maps",
+      "package": "com.google.android.apps.maps",
+      "store": true,
+      "category": "ניווט"
+    },
+    {
+      "name": "Pango",
+      "package": "com.unicell.pangoandroid",
+      "store": true,
+      "category": "ניווט"
+    },
+    {
+      "name": "Moovit",
+      "package": "com.tranzmate",
+      "store": true,
+      "category": "ניווט"
+    },
+    {
+      "name": "YouTube Music",
+      "package": "com.google.android.apps.youtube.music",
+      "store": true,
+      "category": "מדיה"
     }
   ]
 }
