@@ -79,6 +79,16 @@
       "size": 16592245,
       "sha256": "61ebc5e7fba80c671e227363dd43b62ee0a1b572a5dcb66593877a9131765b95",
       "category": "מדיה"
+    },
+    {
+      "name": "Material Files",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/me.zhanghai.android.files.apk",
+      "package": "me.zhanghai.android.files",
+      "versionCode": 40,
+      "versionName": "1.7.5",
+      "size": 10944578,
+      "sha256": "2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a",
+      "category": "כלים"
     }
   ]
 }
