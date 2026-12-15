@@ -89,6 +89,16 @@
       "size": 10944578,
       "sha256": "2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a",
       "category": "כלים"
+    },
+    {
+      "name": "Organic Maps",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/app.organicmaps.apk",
+      "package": "app.organicmaps",
+      "versionCode": 26120205,
+      "versionName": "2026.12.02-5-FDroid",
+      "size": 65986077,
+      "sha256": "87c274574c7428bd7e6c8b9fe5d47645f9b877a00621570146e0f692b1ec20e1",
+      "category": "ניווט"
     }
   ]
 }
