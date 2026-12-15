@@ -69,6 +69,16 @@
       "minSdk": 19,
       "icon": "icons/dofunplay.png",
       "category": "בידור"
+    },
+    {
+      "name": "AntennaPod",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/de.danoeh.antennapod.apk",
+      "package": "de.danoeh.antennapod",
+      "versionCode": 3130095,
+      "versionName": "3.13.0",
+      "size": 16592245,
+      "sha256": "61ebc5e7fba80c671e227363dd43b62ee0a1b572a5dcb66593877a9131765b95",
+      "category": "מדיה"
     }
   ]
 }
