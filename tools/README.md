@@ -13,16 +13,13 @@ straight from the APK — you never edit `manifest.json` by hand.
 
 Devices pick up the change within a few minutes (whenever they next open TOPWAY Tools).
 
-## Prefer a window? (GUI)
+## Shop Manager (the easy way)
 
-```
-python publish_gui.py
-```
-
-A small window: click **Browse…**, pick an APK, and its package/version/size are read for
-you. For a new app, type a display name and pick a category; updating an existing app keeps
-both. **Publish** uploads, updates the manifest, pushes, and purges the CDN with a live log.
-Same engine as the command line, just clickable.
+Double-click **TARGET Shop Manager** on the desktop, or run `python publish_gui.py`.
+Fill in a name, a link (Google Drive, direct link, or a file) and optionally an icon, then
+**Add to shop**. It checks the APK, hosts our own copy, and updates the online list. Units need no
+app update. Click an app in the list to change or remove it. Logic: `shop_core.py`, tests:
+`python -B test_shop_core.py`.
 
 ## Use it
 

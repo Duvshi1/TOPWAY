@@ -1,243 +1,198 @@
 #!/usr/bin/env python3
-"""
-publish_gui.py - a small window for publishing apps to the TOPWAY catalog.
-
-Same engine as publish_app.py (it imports it), just with a UI: pick an APK, it reads the
-package/version/size for you, you fill in a name + category for new apps, and Publish uploads
-the APK, updates manifest.json, pushes, and purges the CDN — with a live log.
-
-Run:  python publish_gui.py     (or double-click if .py is associated with Python)
-Needs: Python 3 (tkinter ships with it), Android SDK build-tools, git.
-"""
+"""TARGET Shop Manager: add an app with a name, an icon and a link. Units see it without an app update."""
 import os
 import queue
 import threading
 import tkinter as tk
-from tkinter import filedialog, ttk
+from tkinter import filedialog, messagebox, ttk
 
-import publish_app as engine
+import shop_core as shop
 
 
-class Publisher(tk.Tk):
+class ShopManager(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("TOPWAY Catalog Publisher")
-        self.geometry("640x600")
-        self.minsize(560, 520)
-
-        self.apk_path = tk.StringVar()
-        self.name_var = tk.StringVar()
-        self.category_var = tk.StringVar()
-        self.icon_var = tk.StringVar()
-        self.info = None            # parsed APK metadata
-        self.existing = None        # matching manifest entry, if any
-        self.log_q = queue.Queue()
+        self.title("TARGET Shop Manager")
+        self.geometry("980x620")
+        self.minsize(860, 540)
+        style = ttk.Style(self)
+        style.configure(".", font=("Segoe UI", 11))
+        style.configure("Treeview", rowheight=30)
+        style.configure("Big.TButton", font=("Segoe UI", 12, "bold"), padding=8)
+        self.name, self.link = tk.StringVar(), tk.StringVar()
+        self.icon, self.category = tk.StringVar(), tk.StringVar()
+        self.package = None                 # None = a new app
         self.busy = False
-
+        self.calls = queue.Queue()          # work for the window, sent by the worker thread
         self._build()
-        self.after(100, self._drain_log)
+        self.reload()
+        self.after(80, self._drain)
 
-    # ---------------- UI ----------------
     def _build(self):
-        pad = {"padx": 12, "pady": 6}
-        root = ttk.Frame(self, padding=14)
+        root = ttk.Frame(self, padding=16)
         root.pack(fill="both", expand=True)
+        root.columnconfigure(1, weight=1)
+        root.rowconfigure(0, weight=1)
 
-        ttk.Label(root, text="TOPWAY Catalog Publisher",
-                  font=("Segoe UI", 15, "bold")).pack(anchor="w")
-        ttk.Label(root, text="Pick an APK — its details are read for you. Fill a name + "
-                             "category for new apps, then Publish.",
-                  foreground="#666").pack(anchor="w", pady=(0, 10))
+        left = ttk.Frame(root)
+        left.grid(row=0, column=0, sticky="ns", padx=(0, 20))
+        ttk.Label(left, text="In the shop now", font=("Segoe UI", 13, "bold")).pack(anchor="w", pady=(0, 6))
+        self.list = ttk.Treeview(left, columns=("n", "k"), show="headings", selectmode="browse")
+        self.list.heading("n", text="App")
+        self.list.heading("k", text="Download")
+        self.list.column("n", width=210)
+        self.list.column("k", width=110)
+        self.list.pack(fill="y", expand=True)
+        self.list.bind("<<TreeviewSelect>>", self._select)
+        self.del_btn = ttk.Button(left, text="Remove from shop", command=self._remove, state="disabled")
+        self.del_btn.pack(fill="x", pady=(8, 0))
 
-        # APK picker
-        row = ttk.Frame(root); row.pack(fill="x", pady=(4, 2))
-        ttk.Entry(row, textvariable=self.apk_path).pack(side="left", fill="x", expand=True)
-        ttk.Button(row, text="Browse…", command=self._browse).pack(side="left", padx=(8, 0))
+        f = ttk.Frame(root)
+        f.grid(row=0, column=1, sticky="nsew")
+        f.columnconfigure(1, weight=1)
+        head = ttk.Frame(f)
+        head.grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, 10))
+        self.title_lbl = ttk.Label(head, font=("Segoe UI", 16, "bold"))
+        self.title_lbl.pack(side="left")
+        ttk.Button(head, text="New app", command=self.new).pack(side="right")
 
-        # Detected info card
-        self.info_lbl = ttk.Label(root, text="No APK selected.", foreground="#333",
-                                  font=("Consolas", 9), justify="left")
-        self.info_lbl.pack(anchor="w", pady=(8, 8))
+        self._row(f, 1, "Name", ttk.Entry(f, textvariable=self.name))
+        self.link_hint = self._row(f, 2, "Link to the APK", ttk.Entry(f, textvariable=self.link), " ",
+                                   lambda: self._pick(self.link, "Android app", "*.apk"))
+        self._row(f, 3, "Icon", ttk.Entry(f, textvariable=self.icon),
+                  "A picture file or a link. Leave empty to use the app's own icon.",
+                  lambda: self._pick(self.icon, "Picture", "*.png *.jpg *.jpeg *.webp"))
+        self.cat = ttk.Combobox(f, textvariable=self.category)
+        self._row(f, 4, "Category", self.cat)
+        self.go = ttk.Button(f, style="Big.TButton", command=self._save)
+        self.go.grid(row=10, column=1, columnspan=2, sticky="ew", pady=(14, 8))
+        self.bar = ttk.Progressbar(f, maximum=100)
+        self.bar.grid(row=11, column=1, columnspan=2, sticky="ew")
+        self.out = tk.Text(f, height=8, wrap="word", state="disabled", relief="flat",
+                           background="#F3F5F5", font=("Segoe UI", 11), padx=10, pady=8)
+        self.out.grid(row=12, column=0, columnspan=3, sticky="nsew", pady=(12, 0))
+        f.rowconfigure(12, weight=1)
 
-        form = ttk.Frame(root); form.pack(fill="x")
-        ttk.Label(form, text="Display name").grid(row=0, column=0, sticky="w", **pad)
-        self.name_entry = ttk.Entry(form, textvariable=self.name_var, width=40)
-        self.name_entry.grid(row=0, column=1, sticky="ew", **pad)
+    def _row(self, f, n, text, widget, hint=None, browse=None):
+        ttk.Label(f, text=text).grid(row=n * 2 - 1, column=0, sticky="w", padx=(0, 14), pady=(6, 0))
+        widget.grid(row=n * 2 - 1, column=1, columnspan=1 if browse else 2, sticky="ew", pady=(6, 0), ipady=3)
+        if browse:
+            ttk.Button(f, text="Choose file", command=browse).grid(row=n * 2 - 1, column=2, padx=(8, 0), pady=(6, 0))
+        if hint:
+            label = ttk.Label(f, text=hint, foreground="#5A6668", font=("Segoe UI", 9))
+            label.grid(row=n * 2, column=1, columnspan=2, sticky="w")
+            return label
 
-        ttk.Label(form, text="Category").grid(row=1, column=0, sticky="w", **pad)
-        self.cat_combo = ttk.Combobox(form, textvariable=self.category_var, width=37,
-                                      values=self._known_categories())
-        self.cat_combo.grid(row=1, column=1, sticky="ew", **pad)
+    # ---- the form
+    def reload(self):
+        self.items = {a["package"]: a for a in shop.apps() if a.get("package")}
+        self.list.delete(*self.list.get_children())
+        for p, a in self.items.items():
+            self.list.insert("", "end", iid=p, values=(a["name"], "Direct" if a.get("url") else "Google Play"))
+        self.cat["values"] = sorted({a["category"] for a in self.items.values() if a.get("category")})
+        self.new()
 
-        ttk.Label(form, text="Icon (optional)").grid(row=2, column=0, sticky="w", **pad)
-        irow = ttk.Frame(form); irow.grid(row=2, column=1, sticky="ew", **pad)
-        ttk.Entry(irow, textvariable=self.icon_var).pack(side="left", fill="x", expand=True)
-        ttk.Button(irow, text="…", width=3, command=self._browse_icon).pack(side="left", padx=(6, 0))
-        form.columnconfigure(1, weight=1)
+    def new(self):
+        self.package = None
+        self.list.selection_remove(*self.list.selection())
+        for v in (self.name, self.link, self.icon, self.category):
+            v.set("")
+        self.title_lbl["text"] = "Add a new app"
+        self.go["text"] = "Add to shop"
+        self.link_hint["text"] = "A Google Drive link, a direct link, or a file on this computer."
+        self.del_btn["state"] = "disabled"
 
-        self.publish_btn = ttk.Button(root, text="Publish", command=self._publish, state="disabled")
-        self.publish_btn.pack(anchor="e", pady=(6, 8))
-
-        ttk.Label(root, text="Log", foreground="#666").pack(anchor="w")
-        self.log = tk.Text(root, height=12, wrap="word", state="disabled",
-                           background="#101010", foreground="#d7d2c8",
-                           font=("Consolas", 9), relief="flat")
-        self.log.pack(fill="both", expand=True, pady=(2, 0))
-
-    def _known_categories(self):
-        try:
-            import json
-            m = json.load(open(engine.MANIFEST, encoding="utf-8"))
-            return sorted({a["category"] for a in m["apps"] if a.get("category")})
-        except Exception:
-            return []
-
-    # ---------------- actions ----------------
-    def _browse(self):
-        p = filedialog.askopenfilename(title="Choose an APK",
-                                       filetypes=[("Android app", "*.apk"), ("All files", "*.*")])
-        if p:
-            self.apk_path.set(p)
-            self._read_apk(p)
-
-    def _browse_icon(self):
-        p = filedialog.askopenfilename(title="Choose an icon",
-                                       filetypes=[("PNG image", "*.png"), ("All files", "*.*")])
-        if p:
-            self.icon_var.set(p)
-
-    def _read_apk(self, path):
-        self._log("Reading %s ..." % os.path.basename(path))
-        try:
-            aapt = engine.find_aapt2()
-            info = engine.badging(aapt, path)
-            size = os.path.getsize(path)
-        except SystemExit:
-            self.info_lbl.config(text="Could not read this APK.")
-            self.publish_btn.config(state="disabled")
+    def _select(self, _event=None):
+        if self.busy or not self.list.selection():
             return
-        except Exception as e:
-            self._log("Error: %s" % e)
-            return
+        self.package = self.list.selection()[0]
+        a = self.items[self.package]
+        self.name.set(a["name"])
+        self.category.set(a.get("category", ""))
+        self.link.set("")
+        self.icon.set("")
+        self.title_lbl["text"] = "Change this app"
+        self.go["text"] = "Save changes"
+        self.link_hint["text"] = "Only for a new version. Now in the shop: %s" % (a.get("versionName") or "Google Play link")
+        self.del_btn["state"] = "normal"
 
-        self.info = info
-        self.info["_size"] = size
-        import json
-        m = json.load(open(engine.MANIFEST, encoding="utf-8"))
-        self.existing = next((a for a in m["apps"] if a.get("package") == info["package"]), None)
+    def _pick(self, var, kind, pattern):
+        p = filedialog.askopenfilename(parent=self, filetypes=[(kind, pattern), ("All files", "*.*")])
+        if p:
+            var.set(os.path.normpath(p))
 
-        status = "UPDATE existing entry" if self.existing else "NEW app"
-        self.info_lbl.config(text=(
-            "Package : %s\nVersion : %s (code %s)\nSize    : %.1f MB\nStatus  : %s"
-            % (info["package"], info["versionName"], info["versionCode"],
-               size / 1048576.0, status)))
+    # ---- actions
+    def _save(self):
+        args = dict(name=self.name.get(), source=self.link.get(), icon=self.icon.get(),
+                    category=self.category.get(), package=self.package)
+        self._run(lambda: shop.add_or_update(log=self.say, progress=self._progress,
+                                             confirm=self._ask, **args)["name"] + " is in the shop.")
 
-        if self.existing:
-            # keep the current name/category unless the user overrides
-            self.name_var.set(self.existing.get("name", info["label"] or ""))
-            self.category_var.set(self.existing.get("category", "") or "")
-        else:
-            self.name_var.set(info["label"] or "")
+    def _remove(self):
+        p = self.package
+        if p and messagebox.askyesno("Remove app", "Remove %s from the shop?\n\nCustomers who already installed "
+                                     "it keep it." % self.items[p]["name"], parent=self):
+            self._run(lambda: shop.remove(p, log=self.say) or "Removed from the shop.")
 
-        self.publish_btn.config(state="normal")
-        self._log("Ready. %s." % status)
-
-    def _publish(self):
+    def _run(self, job):
         if self.busy:
             return
-        if not self.info:
-            return
-        if not self.name_var.get().strip():
-            self._log("Please enter a display name.")
-            return
         self.busy = True
-        self.publish_btn.config(state="disabled")
-        threading.Thread(target=self._publish_worker, daemon=True).start()
+        self.go["state"] = self.del_btn["state"] = "disabled"
+        self.out.config(state="normal")
+        self.out.delete("1.0", "end")
+        self.out.config(state="disabled")
 
-    def _publish_worker(self):
-        try:
-            import json
-            apk = self.apk_path.get()
-            info = self.info
-            size = info["_size"]
-            self._log("Computing SHA-256 ...")
-            sha = engine.sha256_of(apk)
-            asset = info["package"] + ".apk"
-
-            self._log("Uploading %s to GitHub 'apps' release ..." % asset)
-            url = engine.upload_asset(apk, asset)
-            self._log("  " + url)
-
-            m = json.load(open(engine.MANIFEST, encoding="utf-8"))
-            entry = next((a for a in m["apps"] if a.get("package") == info["package"]), None)
-            new = entry is None
-            if new:
-                entry = {"name": self.name_var.get().strip(), "package": info["package"]}
-                m["apps"].append(entry)
-            entry["name"] = self.name_var.get().strip()
-            entry["url"] = url
-            entry["versionCode"] = info["versionCode"]
-            if info["versionName"]:
-                entry["versionName"] = info["versionName"]
-            entry["size"] = size
-            entry["sha256"] = sha
-            if info["minSdk"]:
-                entry["minSdk"] = info["minSdk"]
-            cat = self.category_var.get().strip()
-            if cat:
-                entry["category"] = cat
-            icon = self.icon_var.get().strip()
-            if icon:
-                entry["icon"] = icon
-            entry.pop("store", None)
-
-            with open(engine.MANIFEST, "w", encoding="utf-8", newline="\n") as f:
-                json.dump(m, f, ensure_ascii=False, indent=2)
-                f.write("\n")
-            self._log("%s manifest entry." % ("Added" if new else "Updated"))
-
-            self._log("Committing and pushing ...")
-            engine.run(["git", "add", "manifest.json"], cwd=engine.REPO)
-            engine.run(["git", "commit", "-m",
-                        "%s %s %s (versionCode %d)" % ("Add" if new else "Update",
-                                                       info["package"], info["versionName"],
-                                                       info["versionCode"])], cwd=engine.REPO)
-            push = "https://%s:%s@github.com/%s/%s.git" % (
-                engine.GH_OWNER, engine.token(), engine.GH_OWNER, engine.GH_REPO)
-            engine.run(["git", "push", push, "main"], cwd=engine.REPO)
-
-            self._log("Purging jsDelivr cache ...")
+        def work():
             try:
-                import urllib.request
-                urllib.request.urlopen(engine.PURGE_URL, timeout=20).read()
+                done = job()
+                self.say("Saved. Checking that units can see it...")
+                live = shop.wait_live()
+                self.say("DONE. " + done + (" Units see it now." if live else
+                         " Units will see it when the download network refreshes: usually within the hour, "
+                         "at most about 12 hours. You don't need to do anything."))
+                self.calls.put(self.reload)
+            except shop.ShopError as e:
+                self.say("STOPPED: %s" % e)
             except Exception as e:
-                self._log("  (purge failed, refreshes on its own: %s)" % e)
+                self.say("STOPPED: something unexpected went wrong (%s: %s)." % (type(e).__name__, e))
+            finally:
+                self.calls.put(self._idle)
+        threading.Thread(target=work, daemon=True).start()
 
-            self._log("DONE — %s is live. Devices pick it up within a few minutes." % info["package"])
-        except SystemExit as e:
-            self._log("FAILED: %s" % e)
-        except Exception as e:
-            self._log("FAILED: %s" % e)
-        finally:
-            self.busy = False
-            self.after(0, lambda: self.publish_btn.config(state="normal"))
+    def _idle(self):
+        self.busy = False
+        self.bar["value"] = 0
+        self.go["state"] = "normal"
+        self.del_btn["state"] = "normal" if self.package else "disabled"
 
-    # ---------------- logging ----------------
-    def _log(self, msg):
-        self.log_q.put(msg)
+    # ---- called from the worker thread
+    def _ask(self, question):
+        answer, ready = [], threading.Event()
 
-    def _drain_log(self):
-        try:
-            while True:
-                msg = self.log_q.get_nowait()
-                self.log.config(state="normal")
-                self.log.insert("end", msg + "\n")
-                self.log.see("end")
-                self.log.config(state="disabled")
-        except queue.Empty:
-            pass
-        self.after(120, self._drain_log)
+        def show():
+            answer.append(messagebox.askyesno("Please check", question, parent=self))
+            ready.set()
+        self.calls.put(show)
+        ready.wait()
+        return answer[0]
+
+    def _progress(self, pct):
+        self.calls.put(lambda: self.bar.configure(value=pct))
+
+    def say(self, text):
+        def show():
+            self.out.config(state="normal")
+            self.out.insert("end", text + "\n")
+            self.out.see("end")
+            self.out.config(state="disabled")
+        self.calls.put(show)
+
+    def _drain(self):
+        while not self.calls.empty():
+            self.calls.get()()
+        self.after(80, self._drain)
 
 
 if __name__ == "__main__":
-    Publisher().mainloop()
+    ShopManager().mainloop()
