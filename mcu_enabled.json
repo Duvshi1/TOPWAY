@@ -1,11 +1,12 @@
 {
  "schema": 2,
- "revision": 2,
+ "revision": 3,
  "enabled": [
   "T13.1.1|A8439D",
   "T20.1.1|A7E99D",
   "Ts10.1.1|A5C69D",
   "Ts10.1.1|A7C69D",
+  "Ts105.1.1|A7C69D",
   "Ts18.1.1|A4C889",
   "Ts18.1.1|A5489D",
   "Ts18.1.1|A5C89D",
