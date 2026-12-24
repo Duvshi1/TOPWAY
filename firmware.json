@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "firmwares": [
+  {
+   "name": "TS10S",
+   "match": [
+    "TS10S.2."
+   ],
+   "file": "TS10S.2.1_20261029.114703_OS-EN.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/TS10S.2.1_20261029.114703_OS-EN.zip",
+   "size": 2335601537,
+   "sha256": "f372ca17c03b4f3c0ff159e1f4a92b76da1d8df7b3728ba5c053ce2716845aa0"
+  },
+  {
+   "name": "TS10",
+   "match": [
+    "TS10.2."
+   ],
+   "file": "TS10.2.2_20261009.162452_WINDOW-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/TS10.2.2_20261009.162452_WINDOW-THEME1.zip",
+   "size": 1428057676,
+   "sha256": "07e1e243330a392b4f5a1fcb6af2faed5ea98aa75a8c50a2878281c3f4b7f046"
+  },
+  {
+   "name": "TS18",
+   "match": [
+    "TS18.2."
+   ],
+   "file": "TS18.2.2_20261022.140622_WINDOW-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/TS18.2.2_20261022.140622_WINDOW-THEME1.zip",
+   "size": 1462399011,
+   "sha256": "5e59f3b6e3f2ed05137bc9f164c022bcef70827928d3b6878b0f5661d7cae537"
+  },
+  {
+   "name": "TS18 3.1",
+   "match": [
+    "TS18.3."
+   ],
+   "file": "TS18.3.1_20261022.153241_WINDOW-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/TS18.3.1_20261022.153241_WINDOW-THEME1.zip",
+   "size": 1553805725,
+   "sha256": "098cace9470077e4cc8c7b20732140dd1442028f04c843c2feaa4399f6c91261"
+  },
+  {
+   "name": "T100",
+   "match": [
+    "V13.2."
+   ],
+   "file": "V13.2.2_20261118.095011_OS-EN.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V13.2.2_20261118.095011_OS-EN.zip",
+   "size": 1143706446,
+   "sha256": "dac10b9e578f41061f541bc3ea195e4f1db03fdf08340e5bb1f930d25299d0c3"
+  },
+  {
+   "name": "TS105",
+   "match": [
+    "V17.1."
+   ],
+   "file": "V17.1.1_20261117.150006_APP-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V17.1.1_20261117.150006_APP-THEME1.zip",
+   "size": 1788159095,
+   "sha256": "60115a8f6cd401c45f798f4ff9a593cdf32ea8e0807dc4b3e5b749a431165680"
+  },
+  {
+   "name": "TS20 V20.2.1",
+   "match": [
+    "V20.2."
+   ],
+   "file": "V20.2.1_20260812.170240_APP-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V20.2.1_20260812.170240_APP-THEME1.zip",
+   "size": 2378985778,
+   "sha256": "fdf50fa25725f665342cff62759fdcee15c829eda451bf7dc96394a6c383821d"
+  },
+  {
+   "name": "TS20 V20.1.1 OS",
+   "match": [
+    "V20.1."
+   ],
+   "file": "V20.1.1_20260915.161647_OS-EN.ota.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V20.1.1_20260915.161647_OS-EN.ota.zip",
+   "size": 2106168090,
+   "sha256": "e422b69fa8419a5380501b8250562b9f7bb94d9302c2548b348784c586485abe"
+  },
+  {
+   "name": "TS20 V20.1.2",
+   "match": [
+    "V20.1."
+   ],
+   "file": "V20.1.2_20260811.193526_APP-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V20.1.2_20260811.193526_APP-THEME1.zip",
+   "size": 2341740659,
+   "sha256": "a9d1c347a0693feae0dae3f5093eef8844b9d9862b4ae129a5a05a2225c851fe"
+  },
+  {
+   "name": "RainBow X",
+   "match": [
+    "TS10S_"
+   ],
+   "file": "TS10S_20260104.154027_APP-THEME1-NaviBar.zip",
+   "url": "https://github.com/Duvshi1/TOPWAY/releases/download/firmware/TS10S_20260104.154027_APP-THEME1-NaviBar.zip",
+   "size": 2146345245,
+   "sha256": "0f9bc83315a7a79f3c552a59de9d1fabf7141e8db0fd4acea0efe2cad9ab5f91"
+  }
+ ]
+}
