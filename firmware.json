@@ -24,7 +24,7 @@
   {
    "name": "TS18",
    "match": [
-    "TS18.2."
+    "TS18.2.2"
    ],
    "file": "TS18.2.2_20261022.140622_WINDOW-THEME1.zip",
    "url": "https://65-21-60-48.nip.io/firmware/TS18.2.2_20261022.140622_WINDOW-THEME1.zip",
@@ -34,7 +34,7 @@
   {
    "name": "TS18 3.1",
    "match": [
-    "TS18.3."
+    "TS18.3.1"
    ],
    "file": "TS18.3.1_20261022.153241_WINDOW-THEME1.zip",
    "url": "https://65-21-60-48.nip.io/firmware/TS18.3.1_20261022.153241_WINDOW-THEME1.zip",
@@ -44,7 +44,7 @@
   {
    "name": "T100",
    "match": [
-    "V13.2."
+    "V13.2.2"
    ],
    "file": "V13.2.2_20261118.095011_OS-EN.zip",
    "url": "https://65-21-60-48.nip.io/firmware/V13.2.2_20261118.095011_OS-EN.zip",
@@ -64,7 +64,7 @@
   {
    "name": "TS20 V20.2.1",
    "match": [
-    "V20.2."
+    "V20.2.1"
    ],
    "file": "V20.2.1_20260812.170240_APP-THEME1.zip",
    "url": "https://65-21-60-48.nip.io/firmware/V20.2.1_20260812.170240_APP-THEME1.zip",
@@ -74,7 +74,7 @@
   {
    "name": "TS20 V20.1.1 OS",
    "match": [
-    "V20.1."
+    "V20.1.1"
    ],
    "file": "V20.1.1_20260915.161647_OS-EN.ota.zip",
    "url": "https://65-21-60-48.nip.io/firmware/V20.1.1_20260915.161647_OS-EN.ota.zip",
@@ -84,7 +84,7 @@
   {
    "name": "TS20 V20.1.2",
    "match": [
-    "V20.1."
+    "V20.1.2"
    ],
    "file": "V20.1.2_20260811.193526_APP-THEME1.zip",
    "url": "https://65-21-60-48.nip.io/firmware/V20.1.2_20260811.193526_APP-THEME1.zip",
