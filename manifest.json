@@ -13,8 +13,13 @@
     {
       "name": "Netflix",
       "package": "com.netflix.mediaclient",
-      "store": true,
-      "category": "מדיה"
+      "category": "מדיה",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.netflix.mediaclient.apk",
+      "versionCode": 50457,
+      "versionName": "8.76.0 build 8 50457",
+      "size": 107477776,
+      "sha256": "bb3ee50751d044cee4c0697528ebd02eef47fcd19c7d7025e15f744663b04bf7",
+      "icon": "icons/netflix.png"
     },
     {
       "name": "Spotify",
@@ -30,8 +35,13 @@
     {
       "name": "YouTube",
       "package": "com.google.android.youtube",
-      "store": true,
-      "category": "מדיה"
+      "category": "מדיה",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.google.android.youtube.apk",
+      "versionCode": 1555445184,
+      "versionName": "20.26.46",
+      "size": 163647804,
+      "sha256": "f331af60a19bdb7004c9a5b875142378c1fdeef64ba8f7cb039ed387d22efdb5",
+      "icon": "icons/youtube.png"
     },
     {
       "name": "Waze",
@@ -71,8 +81,13 @@
     {
       "name": "Google Maps",
       "package": "com.google.android.apps.maps",
-      "store": true,
-      "category": "ניווט"
+      "category": "ניווט",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.google.android.apps.maps.apk",
+      "versionCode": 1065200040,
+      "versionName": "10.65.2",
+      "size": 101059115,
+      "sha256": "c674296727577c3d3f6ffffd8bd64fa980b02e4db7c9648f29282062c1a2b334",
+      "icon": "icons/gmaps.png"
     },
     {
       "name": "Pango",
@@ -117,6 +132,17 @@
       "sha256": "238c0cd383ba32ba9060358793d726363dbc00ac41f41d6bb58e8b799b039ac2",
       "icon": "icons/aptoide.png",
       "category": "כלים"
+    },
+    {
+      "name": "ZLINK 6",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.zjinnova.zlink.apk",
+      "package": "com.zjinnova.zlink",
+      "versionCode": 600204,
+      "versionName": "6.2.4",
+      "size": 23607892,
+      "sha256": "5643877f0ffffaa5ad3e5bbca0c968638821f0c88f1a279304443185b273ea1e",
+      "icon": "icons/zlink.png",
+      "category": "רכב"
     }
   ]
 }
