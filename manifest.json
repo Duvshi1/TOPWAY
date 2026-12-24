@@ -111,6 +111,17 @@
       "package": "com.google.android.apps.youtube.music",
       "store": true,
       "category": "מדיה"
+    },
+    {
+      "name": "בדיקת חבילת גלישה",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.sim.targetsim.apk",
+      "package": "com.sim.targetsim",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "size": 6142140,
+      "sha256": "dab0fbc563997425ca3697dad7e6041356939141eff4815b7bb0a438d7023c44",
+      "icon": "icons/simcheck.png",
+      "category": "כלים"
     }
   ]
 }
