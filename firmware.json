@@ -46,30 +46,50 @@
    "match": [
     "V13.2.2"
    ],
-   "file": "V13.2.2_20261118.095011_OS-EN.zip",
-   "url": "https://65-21-60-48.nip.io/firmware/V13.2.2_20261118.095011_OS-EN.zip",
-   "size": 1143706446,
-   "sha256": "dac10b9e578f41061f541bc3ea195e4f1db03fdf08340e5bb1f930d25299d0c3"
+   "file": "V13.2.2_20261127.092637_OS-EN.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V13.2.2_20261127.092637_OS-EN.zip",
+   "size": 1146991151,
+   "sha256": "026f7ff5e4ed76700a09fa5175b448d92c3d18df2e6d1f361d9aa12ffe0d7a7a"
+  },
+  {
+   "name": "T100 V13.2.1",
+   "match": [
+    "V13.2.1"
+   ],
+   "file": "V13.2.1_20261127.155642_OS-EN.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V13.2.1_20261127.155642_OS-EN.zip",
+   "size": 1053196263,
+   "sha256": "c7acbd88b1704e288fb21b0f4b96a82b769f65a33515f9c370b60e9fcab1dfd8"
+  },
+  {
+   "name": "T100 V13.1.2",
+   "match": [
+    "V13.1.2"
+   ],
+   "file": "V13.1.2_20261127.174651_OS-EN.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V13.1.2_20261127.174651_OS-EN.zip",
+   "size": 1141891103,
+   "sha256": "47d09274a3f14ab22474a06a913a81f1be20b5dcd0ebddc2b89214d894be79b9"
   },
   {
    "name": "TS105",
    "match": [
     "V17.1."
    ],
-   "file": "V17.1.1_20261117.150006_APP-THEME1.zip",
-   "url": "https://65-21-60-48.nip.io/firmware/V17.1.1_20261117.150006_APP-THEME1.zip",
-   "size": 1788159095,
-   "sha256": "60115a8f6cd401c45f798f4ff9a593cdf32ea8e0807dc4b3e5b749a431165680"
+   "file": "V17.1.1_20261214.151150_APP-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V17.1.1_20261214.151150_APP-THEME1.zip",
+   "size": 1902549981,
+   "sha256": "7b38f892cc48ef90e4c1371333d4ea81e7a0e157747b340709d39130e62d4e9f"
   },
   {
    "name": "TS20 V20.2.1",
    "match": [
     "V20.2.1"
    ],
-   "file": "V20.2.1_20260812.170240_APP-THEME1.zip",
-   "url": "https://65-21-60-48.nip.io/firmware/V20.2.1_20260812.170240_APP-THEME1.zip",
-   "size": 2378985778,
-   "sha256": "fdf50fa25725f665342cff62759fdcee15c829eda451bf7dc96394a6c383821d"
+   "file": "V20.2.1_20261215.151621_APP-THEME1.zip",
+   "url": "https://65-21-60-48.nip.io/firmware/V20.2.1_20261215.151621_APP-THEME1.zip",
+   "size": 2513738582,
+   "sha256": "c0293520a1a7c26c49c4a44b9537523a6d5e084785fb0bb9e5ff465c459e4acd"
   },
   {
    "name": "TS20 V20.1.1 OS",
