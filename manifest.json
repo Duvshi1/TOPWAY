@@ -134,13 +134,13 @@
       "category": "כלים"
     },
     {
-      "name": "ZLINK 6",
+      "name": "ZLINK 6 M",
       "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.zjinnova.zlink.apk",
       "package": "com.zjinnova.zlink",
-      "versionCode": 600204,
-      "versionName": "6.2.4",
-      "size": 23607892,
-      "sha256": "5643877f0ffffaa5ad3e5bbca0c968638821f0c88f1a279304443185b273ea1e",
+      "versionCode": 600212,
+      "versionName": "6.2.12",
+      "size": 25765015,
+      "sha256": "65011961fce8402dd0ef1e097258121d1c296c1ac208bb623d917f3758b6d34b",
       "icon": "icons/zlink.png",
       "category": "רכב"
     }
