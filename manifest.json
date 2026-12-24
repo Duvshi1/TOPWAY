@@ -19,8 +19,13 @@
     {
       "name": "Spotify",
       "package": "com.spotify.music",
-      "store": true,
-      "category": "מדיה"
+      "category": "מדיה",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.spotify.music.apk",
+      "versionCode": 119541731,
+      "versionName": "8.9.80.581",
+      "size": 92940155,
+      "sha256": "b88cd812e61c1110acf7af3d027694d1b3f58701e0c6b09591fa49d5d2696fe8",
+      "icon": "icons/spotify.png"
     },
     {
       "name": "YouTube",
@@ -31,8 +36,13 @@
     {
       "name": "Waze",
       "package": "com.waze",
-      "store": true,
-      "category": "ניווט"
+      "category": "ניווט",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.waze.apk",
+      "versionCode": 1030489,
+      "versionName": "4.107.1.0",
+      "size": 102740608,
+      "sha256": "312c5e6b1347e085c1a78f7c0321ffaeac716b0b6b1a900f794d867639df7fe1",
+      "icon": "icons/waze.png"
     },
     {
       "name": "All-FM",
@@ -59,36 +69,6 @@
       "category": "בידור"
     },
     {
-      "name": "AntennaPod",
-      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/de.danoeh.antennapod.apk",
-      "package": "de.danoeh.antennapod",
-      "versionCode": 3130095,
-      "versionName": "3.13.0",
-      "size": 16592245,
-      "sha256": "61ebc5e7fba80c671e227363dd43b62ee0a1b572a5dcb66593877a9131765b95",
-      "category": "מדיה"
-    },
-    {
-      "name": "Material Files",
-      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/me.zhanghai.android.files.apk",
-      "package": "me.zhanghai.android.files",
-      "versionCode": 40,
-      "versionName": "1.7.5",
-      "size": 10944578,
-      "sha256": "2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a",
-      "category": "כלים"
-    },
-    {
-      "name": "Organic Maps",
-      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/app.organicmaps.apk",
-      "package": "app.organicmaps",
-      "versionCode": 26120205,
-      "versionName": "2026.12.02-5-FDroid",
-      "size": 65986077,
-      "sha256": "87c274574c7428bd7e6c8b9fe5d47645f9b877a00621570146e0f692b1ec20e1",
-      "category": "ניווט"
-    },
-    {
       "name": "Google Maps",
       "package": "com.google.android.apps.maps",
       "store": true,
@@ -97,20 +77,13 @@
     {
       "name": "Pango",
       "package": "com.unicell.pangoandroid",
-      "store": true,
-      "category": "ניווט"
-    },
-    {
-      "name": "Moovit",
-      "package": "com.tranzmate",
-      "store": true,
-      "category": "ניווט"
-    },
-    {
-      "name": "YouTube Music",
-      "package": "com.google.android.apps.youtube.music",
-      "store": true,
-      "category": "מדיה"
+      "category": "ניווט",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.unicell.pangoandroid.apk",
+      "versionCode": 111802,
+      "versionName": "11.1802",
+      "size": 156797495,
+      "sha256": "2e1e072cebc2a540447401fe09930cf5a7f07a52e1c170279694b64522ee1dce",
+      "icon": "icons/pango.png"
     },
     {
       "name": "בדיקת חבילת גלישה",
@@ -121,6 +94,28 @@
       "size": 6142140,
       "sha256": "dab0fbc563997425ca3697dad7e6041356939141eff4815b7bb0a438d7023c44",
       "icon": "icons/simcheck.png",
+      "category": "כלים"
+    },
+    {
+      "name": "כאן ברכב",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.kanodcar.apk",
+      "package": "com.kanodcar",
+      "versionCode": 81,
+      "versionName": "1.0.81",
+      "size": 9987517,
+      "sha256": "9ad70d98760785130f2ebc446085b9ba2dddb1325e02309c7648ebbe0af45c9f",
+      "icon": "icons/kan.png",
+      "category": "רדיו"
+    },
+    {
+      "name": "Aptoide",
+      "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/cm.aptoide.pt.apk",
+      "package": "cm.aptoide.pt",
+      "versionCode": 12042,
+      "versionName": "9.22.1.0",
+      "size": 21167249,
+      "sha256": "238c0cd383ba32ba9060358793d726363dbc00ac41f41d6bb58e8b799b039ac2",
+      "icon": "icons/aptoide.png",
       "category": "כלים"
     }
   ]
