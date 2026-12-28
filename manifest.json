@@ -4,10 +4,10 @@
       "name": "TOPWAY Tools",
       "url": "https://github.com/Duvshi1/TOPWAY/releases/download/apps/com.uzeb.topway.tools.apk",
       "package": "com.uzeb.topway.tools",
-      "versionCode": 129,
-      "versionName": "2.48.0",
-      "size": 4365982,
-      "sha256": "8d7b02bc539f7c7e9802f75fe1c04386795bd7db200f97afc101cb0bd9a911a9",
+      "versionCode": 130,
+      "versionName": "2.48.1",
+      "size": 4368010,
+      "sha256": "f364cf0b4c98b227a44e85caac2c54f2762be891e0f265a4945428652a676e96",
       "notes": "TopwayTools self-update entry -- MainActivity.checkSelfUpdate() matches this by package name and installs it like any other app (silent on Tier 1). Not shown in the store list itself."
     },
     {
